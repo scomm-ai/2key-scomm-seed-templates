@@ -2,30 +2,33 @@
 
 This is **your** [`catalog.json`](../catalog.json). Edit it, open a pull request. Your billing contact will help. You do not run apply — we apply when this fork triggers the **Scomm VM**.
 
-Shop card **titles** are the plan keys below. Search the file for the quoted name.
+Shop card **titles** are each plan's `displayName`. Plans are keyed by **plan code**; search the file for the code.
 
-## Your plan keys
+## Your plans
 
-| Shop title | Offering key (do not rename) | Price / year |
-|------------|------------------------------|--------------|
-| Scomm Desktop | `desktop` | US$10 (required for every other add-on) |
-| AI-Assistant | `ai_assistant` | US$10 |
-| Post-Quantum E2EE | `pqc` | US$15 |
-| Custom Colours & Backgrounds | `accent_color` | US$5 |
-| Basic Bundle | `desktop`, `ai_assistant`, `pqc`, `accent_color` | US$25 |
+| Shop title | Plan code | Offerings (code × units) | Price / year |
+|------------|-----------|--------------------------|--------------|
+| Scomm Desktop | `desktop` | `desktop` ×1 | US$10 (required for every other add-on) |
+| AI-Assistant | `ai_assistant` | `ai_assistant` ×1 | US$10 |
+| Post-Quantum E2EE | `pqc` | `pqc` ×1 | US$15 |
+| Custom Colours & Backgrounds | `accent_color` | `accent_color` ×1 | US$5 |
+| Basic Bundle | `basic_bundle` | `desktop`, `ai_assistant`, `pqc`, `accent_color` ×1 each | US$25 |
+| Campaign-Manager (coming soon) | `campaign_manager` | `campaign_manager` ×1 | US$15, not sold yet |
 
-Hidden (`"isActive": false`, kept for existing subscriptions): Scomm Linux / Linux Version (`linux`, counts as `desktop` on older licenses), Local-AI, Outlook OpenPGP ECC (`pgp`), Outlook OpenPGP ECC+PQC, All Add-ons Bundle, and the preview plan Campaign-Manager.
+Hidden (`"isActive": false`, kept so existing subscriptions keep their names): `scomm_linux` (Scomm Linux) and `linux_version` (Linux Version) — offering `linux`, which counts as `desktop`; `local_ai` (Local-AI); `outlook_pgp_ecc` (Outlook OpenPGP ECC, offering `pgp`); `outlook_pgp_pqc` (Outlook OpenPGP ECC+PQC); `all_addons_bundle` (All Add-ons Bundle).
 
-Product key: `"Scomm"`. App: `scommDesktop` (Windows, macOS, Linux). Mobile builds are not licensed. Surface: `scomm` (`office` stays declared for the retired Outlook offering only). Every offering covers up to 3 devices (`maxDevices: 3`). Trial is 30 days on every plan.
+Product code: `scomm` (shown as "Scomm.AI"). App host: `scommDesktop` (Windows, macOS, Linux) with `licensedPlatforms: ["desktop"]`: phones and tablets cannot register a license device. Surface: `scomm` (`office` stays declared for the retired Outlook offering only). The base offerings `desktop` and `linux` cover up to 3 devices (`maxDevices: 3`); add-ons have no device allowance of their own. Every add-on `requiresOfferings: ["desktop"]`. Scomm grants no numeric resources today (`resources: {}`). Trial is 30 days on every plan.
 
 IDR is a **separate tenant** (own seed repo, own billing VM, own DB). Do not add IDR packages to this file.
 
 ## Change a price
 
-Find the plan, then edit `basePrice`. Leave the plan name and `"annual"` / `"monthly"` keys alone.
+Find the plan by its code, then edit `basePrice`. Leave the plan code and `"annual"` / `"monthly"` keys alone.
 
 ```json
-"AI-Assistant": {
+"ai_assistant": {
+  "displayName": "AI-Assistant",
+  "offerings": { "ai_assistant": 1 },
   "pricings": {
     "annual": { "currency": "USD", "basePrice": 10 }
   }
@@ -36,10 +39,11 @@ Change `10` to the new amount. Keep `"USD"`.
 
 ## Change the text customers see
 
+- Shop card title → `displayName` on that **plan**
 - Plan blurb → `description` on that **plan**
 - Add-on label in apps → `displayName` on that **offering** (under `offerings`, not `plans`)
 
-Do not change the quoted **key**.
+Do not change the **code** (the quoted key).
 
 ## Change the portal's look
 
@@ -54,14 +58,14 @@ Do not change the quoted **key**.
 
 ## Stop selling
 
-On the plan (or offering) set `"isActive": false`. Do **not** delete the key. If anyone still subscribes, apply will fail.
+On the plan (or offering) set `"isActive": false`. Do **not** delete the code. If anyone still subscribes, apply will fail.
 
 ## Add an add-on or app
 
-You add the keys. Your billing contact will sit with you.
+You add the codes. Your billing contact will sit with you.
 
-1. Put the offering under `products.Scomm.offerings` (give it `resources.surfaces` that match a host).
-2. Put a plan under `plans` with `offeringCodes` pointing at that offering key (or several keys for a bundle).
+1. Put the offering under `products.scomm.offerings` with `settings.surfaces` that match a host and `settings.requiresOfferings: ["desktop"]` for an add-on.
+2. Put a plan under `products.scomm.plans` with a new plan code, a `displayName`, and `offerings: { "<offering code>": 1 }` (several codes for a bundle; a number above 1 puts several units in the plan).
 3. `npm ci && npm run validate` — commit `hosts.json` if it changed.
 4. Open a PR.
 
@@ -75,8 +79,8 @@ Root [`auth.json`](auth.md) is yours to change (no passwords). You open the PR.
 
 | Do not | Why |
 |--------|-----|
-| Rename a live key | New SKU, not a rename. Add a new key; hide the old one. |
-| Delete a key people still pay for | Apply fails. Use `"isActive": false`. |
+| Rename a live code | New SKU, not a rename. Add a new code; hide the old one. |
+| Delete a code people still pay for | Apply fails. Use `"isActive": false`. |
 | Hand-edit `hosts.json` / `schemas/` | Validate writes hosts; we ship schemas. |
 
 A green PR is not in the shop until we apply on the Scomm VM.

@@ -1,67 +1,101 @@
 {
 	"$schema": "../../schemas/catalog.schema.json",
 	"schemaVersion": 1,
-	"surfaces": ["scomm", "office"],
-	"platforms": ["linux"],
+	"surfaces": [
+		"scomm",
+		"office"
+	],
+	"platforms": [
+		"linux"
+	],
 	"hosts": {
 		"scommDesktop": {
-			"surfaces": ["scomm"],
-			"excludePlatforms": ["linux"]
+			"surfaces": [
+				"scomm"
+			],
+			"excludePlatforms": [
+				"linux"
+			]
 		},
 		"scommLinux": {
-			"surfaces": ["scomm"]
+			"surfaces": [
+				"scomm"
+			]
 		},
 		"office": {
-			"surfaces": ["office"],
-			"excludePlatforms": ["linux"]
+			"surfaces": [
+				"office"
+			],
+			"excludePlatforms": [
+				"linux"
+			]
 		}
 	},
 	"products": {
-		"Scomm": {
+		"scomm": {
+			"displayName": "Scomm",
 			"description": "Scomm Email and Office add-ons",
 			"isActive": true,
+			"resources": {},
 			"offerings": {
 				"pgp": {
 					"displayName": "Outlook OpenPGP ECC",
-					"resources": {
-						"addonCode": "pgp",
-						"surfaces": ["office"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"office"
+						]
 					}
 				},
 				"pqc": {
 					"displayName": "Outlook OpenPGP ECC+PQC",
-					"resources": {
-						"addonCode": "pqc",
-						"surfaces": ["scomm", "office"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"scomm",
+							"office"
+						]
 					}
 				},
 				"linux": {
 					"displayName": "Linux Version",
-					"resources": {
-						"addonCode": "linux",
-						"surfaces": ["scomm"],
-						"platforms": ["linux"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"scomm"
+						],
+						"platforms": [
+							"linux"
+						]
 					}
 				},
 				"ai_assistant": {
 					"displayName": "Local-AI",
-					"resources": {
-						"addonCode": "ai_assistant",
-						"surfaces": ["scomm", "office"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"scomm",
+							"office"
+						]
 					}
 				},
 				"accent_color": {
 					"displayName": "Custom Colours & Backgrounds",
-					"resources": {
-						"addonCode": "accent_color",
-						"surfaces": ["scomm"]
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"scomm"
+						]
 					}
 				}
 			},
 			"plans": {
-				"Outlook OpenPGP ECC": {
+				"outlook_pgp_ecc": {
+					"displayName": "Outlook OpenPGP ECC",
 					"trialDays": 30,
-					"offeringCodes": ["pgp"],
+					"offerings": {
+						"pgp": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -69,9 +103,12 @@
 						}
 					}
 				},
-				"Outlook OpenPGP ECC+PQC": {
+				"outlook_pgp_pqc": {
+					"displayName": "Outlook OpenPGP ECC+PQC",
 					"trialDays": 30,
-					"offeringCodes": ["pqc"],
+					"offerings": {
+						"pqc": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -79,9 +116,12 @@
 						}
 					}
 				},
-				"Linux Version": {
+				"linux_version": {
+					"displayName": "Linux Version",
 					"trialDays": 30,
-					"offeringCodes": ["linux"],
+					"offerings": {
+						"linux": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -89,9 +129,12 @@
 						}
 					}
 				},
-				"Local-AI": {
+				"local_ai": {
+					"displayName": "Local-AI",
 					"trialDays": 30,
-					"offeringCodes": ["ai_assistant"],
+					"offerings": {
+						"ai_assistant": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -99,9 +142,12 @@
 						}
 					}
 				},
-				"Custom Colours & Backgrounds": {
+				"custom_colours_backgrounds": {
+					"displayName": "Custom Colours & Backgrounds",
 					"trialDays": 30,
-					"offeringCodes": ["accent_color"],
+					"offerings": {
+						"accent_color": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -109,9 +155,16 @@
 						}
 					}
 				},
-				"All Add-ons Bundle": {
+				"all_add_ons_bundle": {
+					"displayName": "All Add-ons Bundle",
 					"trialDays": 30,
-					"offeringCodes": ["pgp", "pqc", "linux", "ai_assistant", "accent_color"],
+					"offerings": {
+						"pgp": 1,
+						"pqc": 1,
+						"linux": 1,
+						"ai_assistant": 1,
+						"accent_color": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",

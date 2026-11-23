@@ -2,7 +2,7 @@
 /**
  * Structural JSON Schema check for catalog.json / auth.json / storefront.json,
  * then write hosts.json.
- * Semantic rules (offeringCodes, currencies, live SKUs) run in billing-seed.
+ * Semantic rules (plan offerings, resources, codes, currencies, live SKUs) run in billing-seed.
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

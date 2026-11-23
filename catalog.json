@@ -14,18 +14,23 @@
 		"scommDesktop": {
 			"surfaces": [
 				"scomm"
+			],
+			"licensedPlatforms": [
+				"desktop"
 			]
 		}
 	},
 	"products": {
-		"Scomm": {
+		"scomm": {
+			"displayName": "Scomm.AI",
 			"description": "Scomm Desktop base license and optional add-ons: AI-Assistant, Post-Quantum E2EE, Custom Colours & Backgrounds, and the Basic Bundle",
 			"isActive": true,
+			"resources": {},
 			"offerings": {
 				"desktop": {
 					"displayName": "Scomm Desktop",
-					"resources": {
-						"addonCode": "desktop",
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"scomm"
 						],
@@ -34,12 +39,11 @@
 				},
 				"pqc": {
 					"displayName": "Post-Quantum E2EE",
-					"resources": {
-						"addonCode": "pqc",
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"scomm"
 						],
-						"maxDevices": 3,
 						"requiresOfferings": [
 							"desktop"
 						]
@@ -47,12 +51,11 @@
 				},
 				"ai_assistant": {
 					"displayName": "AI-Assistant",
-					"resources": {
-						"addonCode": "ai_assistant",
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"scomm"
 						],
-						"maxDevices": 3,
 						"requiresOfferings": [
 							"desktop"
 						]
@@ -60,12 +63,11 @@
 				},
 				"accent_color": {
 					"displayName": "Custom Colours & Backgrounds",
-					"resources": {
-						"addonCode": "accent_color",
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"scomm"
 						],
-						"maxDevices": 3,
 						"requiresOfferings": [
 							"desktop"
 						]
@@ -73,12 +75,11 @@
 				},
 				"campaign_manager": {
 					"displayName": "Campaign-Manager",
-					"resources": {
-						"addonCode": "campaign_manager",
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"scomm"
 						],
-						"maxDevices": 3,
 						"requiresOfferings": [
 							"desktop"
 						]
@@ -86,8 +87,9 @@
 				},
 				"linux": {
 					"displayName": "Scomm Linux",
-					"resources": {
-						"addonCode": "linux",
+					"isActive": false,
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"scomm"
 						],
@@ -95,28 +97,27 @@
 						"satisfiesOfferings": [
 							"desktop"
 						]
-					},
-					"isActive": false
+					}
 				},
 				"pgp": {
 					"displayName": "Outlook OpenPGP ECC",
-					"resources": {
-						"addonCode": "pgp",
+					"isActive": false,
+					"resources": {},
+					"settings": {
 						"surfaces": [
 							"office"
-						],
-						"maxDevices": 3
-					},
-					"isActive": false
+						]
+					}
 				}
 			},
 			"plans": {
-				"Scomm Desktop": {
+				"desktop": {
+					"displayName": "Scomm Desktop",
 					"description": "Base license for Scomm.AI on Windows, macOS and Linux. Required for every other add-on. One license covers up to 3 devices.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"desktop"
-					],
+					"offerings": {
+						"desktop": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -124,12 +125,13 @@
 						}
 					}
 				},
-				"AI-Assistant": {
+				"ai_assistant": {
+					"displayName": "AI-Assistant",
 					"description": "Integrated local and cloud AI",
 					"trialDays": 30,
-					"offeringCodes": [
-						"ai_assistant"
-					],
+					"offerings": {
+						"ai_assistant": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -137,12 +139,13 @@
 						}
 					}
 				},
-				"Post-Quantum E2EE": {
+				"pqc": {
+					"displayName": "Post-Quantum E2EE",
 					"description": "Post-Quantum cryptography",
 					"trialDays": 30,
-					"offeringCodes": [
-						"pqc"
-					],
+					"offerings": {
+						"pqc": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -150,12 +153,13 @@
 						}
 					}
 				},
-				"Custom Colours & Backgrounds": {
+				"accent_color": {
+					"displayName": "Custom Colours & Backgrounds",
 					"description": "Unlock the full colour spectrum for accent colours and custom background gradients.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"accent_color"
-					],
+					"offerings": {
+						"accent_color": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -163,15 +167,16 @@
 						}
 					}
 				},
-				"Basic Bundle": {
+				"basic_bundle": {
+					"displayName": "Basic Bundle",
 					"description": "Scomm Desktop, AI-Assistant, Post-Quantum E2EE, and Custom Colours & Backgrounds in one bundle.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"desktop",
-						"ai_assistant",
-						"pqc",
-						"accent_color"
-					],
+					"offerings": {
+						"desktop": 1,
+						"ai_assistant": 1,
+						"pqc": 1,
+						"accent_color": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
@@ -179,108 +184,115 @@
 						}
 					}
 				},
-				"Campaign-Manager": {
+				"campaign_manager": {
+					"displayName": "Campaign-Manager",
 					"description": "Plan and run email campaigns.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"campaign_manager"
-					],
+					"isActive": false,
+					"comingSoon": true,
+					"offerings": {
+						"campaign_manager": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 15
 						}
-					},
-					"comingSoon": true,
-					"isActive": false
+					}
 				},
-				"Scomm Linux": {
+				"scomm_linux": {
+					"displayName": "Scomm Linux",
 					"description": "Retired: replaced by Scomm Desktop.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"linux"
-					],
+					"isActive": false,
+					"offerings": {
+						"linux": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 10
 						}
-					},
-					"isActive": false
+					}
 				},
-				"Linux Version": {
+				"linux_version": {
+					"displayName": "Linux Version",
 					"description": "Retired: replaced by Scomm Desktop.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"linux"
-					],
+					"isActive": false,
+					"offerings": {
+						"linux": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 5
 						}
-					},
-					"isActive": false
+					}
 				},
-				"Local-AI": {
+				"local_ai": {
+					"displayName": "Local-AI",
 					"description": "Retired: renamed AI-Assistant.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"ai_assistant"
-					],
+					"isActive": false,
+					"offerings": {
+						"ai_assistant": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 10
 						}
-					},
-					"isActive": false
+					}
 				},
-				"Outlook OpenPGP ECC": {
+				"outlook_pgp_ecc": {
+					"displayName": "Outlook OpenPGP ECC",
 					"description": "Retired: the Outlook add-in is not sold.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"pgp"
-					],
+					"isActive": false,
+					"offerings": {
+						"pgp": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 5
 						}
-					},
-					"isActive": false
+					}
 				},
-				"Outlook OpenPGP ECC+PQC": {
+				"outlook_pgp_pqc": {
+					"displayName": "Outlook OpenPGP ECC+PQC",
 					"description": "Retired: renamed Post-Quantum E2EE.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"pqc"
-					],
+					"isActive": false,
+					"offerings": {
+						"pqc": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 15
 						}
-					},
-					"isActive": false
+					}
 				},
-				"All Add-ons Bundle": {
+				"all_addons_bundle": {
+					"displayName": "All Add-ons Bundle",
 					"description": "Retired: replaced by the Basic Bundle.",
 					"trialDays": 30,
-					"offeringCodes": [
-						"pgp",
-						"pqc",
-						"linux",
-						"ai_assistant",
-						"accent_color"
-					],
+					"isActive": false,
+					"offerings": {
+						"pgp": 1,
+						"pqc": 1,
+						"linux": 1,
+						"ai_assistant": 1,
+						"accent_color": 1
+					},
 					"pricings": {
 						"annual": {
 							"currency": "USD",
 							"basePrice": 25
 						}
-					},
-					"isActive": false
+					}
 				}
 			}
 		}

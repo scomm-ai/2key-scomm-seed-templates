@@ -1,6 +1,6 @@
 {
-	"productNames": [
-		"Scomm"
+	"productCodes": [
+		"scomm"
 	],
 	"hosts": {
 		"scommDesktop": {
@@ -12,13 +12,8 @@
 				"campaign_manager",
 				"linux"
 			],
-			"addonCodes": [
-				"desktop",
-				"pqc",
-				"ai_assistant",
-				"accent_color",
-				"campaign_manager",
-				"linux"
+			"licensedPlatforms": [
+				"desktop"
 			]
 		}
 	}
