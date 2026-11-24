@@ -13,7 +13,7 @@ Shop card **titles** are each plan's `displayName`. Plans are keyed by **plan co
 | Post-Quantum E2EE | `pqc` | `pqc` ×1 | US$15 |
 | Custom Colours & Backgrounds | `accent_color` | `accent_color` ×1 | US$5 |
 | Basic Bundle | `basic_bundle` | `desktop`, `ai_assistant`, `pqc`, `accent_color` ×1 each | US$25 |
-| Campaign-Manager (coming soon) | `campaign_manager` | `campaign_manager` ×1 | US$15, not sold yet |
+| Campaign-Manager | `campaign_manager` | `campaign_manager` ×1 | US$15 (desktop only; not in the Basic Bundle) |
 
 Hidden (`"isActive": false`, kept so existing subscriptions keep their names): `scomm_linux` (Scomm Linux) and `linux_version` (Linux Version) — offering `linux`, which counts as `desktop`; `local_ai` (Local-AI); `outlook_pgp_ecc` (Outlook OpenPGP ECC, offering `pgp`); `outlook_pgp_pqc` (Outlook OpenPGP ECC+PQC); `all_addons_bundle` (All Add-ons Bundle).
 

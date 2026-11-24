@@ -23,7 +23,7 @@
 	"products": {
 		"scomm": {
 			"displayName": "Scomm.AI",
-			"description": "Scomm Desktop base license and optional add-ons: AI-Assistant, Post-Quantum E2EE, Custom Colours & Backgrounds, and the Basic Bundle",
+			"description": "Scomm Desktop base license and optional add-ons: AI-Assistant, Post-Quantum E2EE, Custom Colours & Backgrounds, Campaign-Manager, and the Basic Bundle",
 			"isActive": true,
 			"resources": {},
 			"offerings": {
@@ -186,10 +186,8 @@
 				},
 				"campaign_manager": {
 					"displayName": "Campaign-Manager",
-					"description": "Plan and run email campaigns.",
+					"description": "Plan and send email campaigns from Scomm Desktop (Windows, macOS, Linux). Requires Scomm Desktop.",
 					"trialDays": 30,
-					"isActive": false,
-					"comingSoon": true,
 					"offerings": {
 						"campaign_manager": 1
 					},
