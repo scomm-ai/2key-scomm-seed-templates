@@ -13,11 +13,11 @@ Shop card **titles** are each plan's `displayName`. Plans are keyed by **plan co
 | Post-Quantum E2EE | `pqc` | `pqc` ×1 | US$15 |
 | Custom Colours & Backgrounds | `accent_color` | `accent_color` ×1 | US$5 |
 | Basic Bundle | `basic_bundle` | `desktop`, `ai_assistant`, `pqc`, `accent_color` ×1 each | US$25 |
-| Campaign-Manager | `campaign_manager` | `campaign_manager` ×1 | US$15 (desktop only; not in the Basic Bundle) |
+| Campaign-Manager | `campaign_manager` | `campaign_manager` ×1 | US$15 (desktop only; not in the Basic Bundle; no trial) |
 
 Hidden (`"isActive": false`, kept so existing subscriptions keep their names): `scomm_linux` (Scomm Linux) and `linux_version` (Linux Version) — offering `linux`, which counts as `desktop`; `local_ai` (Local-AI); `outlook_pgp_ecc` (Outlook OpenPGP ECC, offering `pgp`); `outlook_pgp_pqc` (Outlook OpenPGP ECC+PQC); `all_addons_bundle` (All Add-ons Bundle).
 
-Product code: `scomm` (shown as "Scomm.AI"). App host: `scommDesktop` (Windows, macOS, Linux) with `licensedPlatforms: ["desktop"]`: phones and tablets cannot register a license device. Surface: `scomm` (`office` stays declared for the retired Outlook offering only). The base offerings `desktop` and `linux` cover up to 3 devices (`maxDevices: 3`); add-ons have no device allowance of their own. Every add-on `requiresOfferings: ["desktop"]`. Scomm grants no numeric resources today (`resources: {}`). Trial is 30 days on every plan.
+Product code: `scomm` (shown as "Scomm.AI"). App host: `scommDesktop` (Windows, macOS, Linux) with `licensedPlatforms: ["desktop"]`: phones and tablets cannot register a license device. Surface: `scomm` (`office` stays declared for the retired Outlook offering only). The base offerings `desktop` and `linux` cover up to 3 devices (`maxDevices: 3`); add-ons have no device allowance of their own. Every add-on `requiresOfferings: ["desktop"]`. Scomm grants no numeric resources today (`resources: {}`). Trial is 30 days on every plan except Campaign-Manager, which has none (no `trialDays`): bulk sending needs a paid license.
 
 IDR is a **separate tenant** (own seed repo, own billing VM, own DB). Do not add IDR packages to this file.
 

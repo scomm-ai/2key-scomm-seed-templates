@@ -186,8 +186,7 @@
 				},
 				"campaign_manager": {
 					"displayName": "Campaign-Manager",
-					"description": "Plan and send email campaigns from Scomm Desktop (Windows, macOS, Linux). Requires Scomm Desktop.",
-					"trialDays": 30,
+					"description": "Bulk-send email campaigns from Scomm Desktop (Windows, macOS, Linux), with pacing, reply tracking and unsubscribes. No trial. Requires Scomm Desktop.",
 					"offerings": {
 						"campaign_manager": 1
 					},
