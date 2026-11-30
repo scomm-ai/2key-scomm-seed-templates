@@ -15,9 +15,11 @@ Shop card **titles** are each plan's `displayName`. Plans are keyed by **plan co
 | Basic Bundle | `basic_bundle` | `desktop`, `ai_assistant`, `pqc`, `accent_color` ×1 each | US$25 |
 | Campaign-Manager | `campaign_manager` | `campaign_manager` ×1 | US$15 (desktop only; not in the Basic Bundle) |
 
-Hidden (`"isActive": false`, kept so existing subscriptions keep their names): `scomm_linux` (Scomm Linux) and `linux_version` (Linux Version) — offering `linux`, which counts as `desktop`; `local_ai` (Local-AI); `outlook_pgp_ecc` (Outlook OpenPGP ECC, offering `pgp`); `outlook_pgp_pqc` (Outlook OpenPGP ECC+PQC); `all_addons_bundle` (All Add-ons Bundle).
+Hidden (`"isActive": false`, kept so existing subscriptions keep their names): `local_ai` (Local-AI); `outlook_pgp_pqc` (Outlook OpenPGP ECC+PQC).
 
-Product code: `scomm` (shown as "Scomm.AI"). App host: `scommDesktop` (Windows, macOS, Linux) with `licensedPlatforms: ["desktop"]`: phones and tablets cannot register a license device. Surface: `scomm` (`office` stays declared for the retired Outlook offering only). The base offerings `desktop` and `linux` cover up to 3 devices (`maxDevices: 3`); add-ons have no device allowance of their own. Every add-on `requiresOfferings: ["desktop"]`. Scomm grants no numeric resources today (`resources: {}`). Trial is 30 days on every plan. Campaign-Manager emails sent on the trial carry a small "Sent by Scomm.AI" line; with a paid license it is off unless the user turns it on.
+Removed: Linux is not sold separately — Scomm Desktop covers Windows, macOS and Linux (`linux`, `scomm_linux`, `linux_version` are gone). Outlook OpenPGP ECC is free, so `pgp` and `outlook_pgp_ecc` are gone, and with them the old `all_addons_bundle`. Apply never deletes rows, so subscriptions that already hold these codes keep them.
+
+Product code: `scomm` (shown as "Scomm.AI"). App host: `scommDesktop` (Windows, macOS, Linux) with `licensedPlatforms: ["desktop"]`: phones and tablets cannot register a license device. Surface: `scomm`. The base offering `desktop` covers up to 3 devices (`maxDevices: 3`); add-ons have no device allowance of their own. Every add-on `requiresOfferings: ["desktop"]`. Scomm grants no numeric resources today (`resources: {}`). Trial is 30 days on every plan. Campaign-Manager emails sent on the trial carry a small "Sent by Scomm.AI" line; with a paid license it is off unless the user turns it on.
 
 IDR is a **separate tenant** (own seed repo, own billing VM, own DB). Do not add IDR packages to this file.
 

@@ -2,8 +2,7 @@
 	"$schema": "./schemas/catalog.schema.json",
 	"schemaVersion": 1,
 	"surfaces": [
-		"scomm",
-		"office"
+		"scomm"
 	],
 	"platforms": [
 		"windows",
@@ -82,30 +81,6 @@
 						],
 						"requiresOfferings": [
 							"desktop"
-						]
-					}
-				},
-				"linux": {
-					"displayName": "Scomm Linux",
-					"isActive": false,
-					"resources": {},
-					"settings": {
-						"surfaces": [
-							"scomm"
-						],
-						"maxDevices": 3,
-						"satisfiesOfferings": [
-							"desktop"
-						]
-					}
-				},
-				"pgp": {
-					"displayName": "Outlook OpenPGP ECC",
-					"isActive": false,
-					"resources": {},
-					"settings": {
-						"surfaces": [
-							"office"
 						]
 					}
 				}
@@ -198,36 +173,6 @@
 						}
 					}
 				},
-				"scomm_linux": {
-					"displayName": "Scomm Linux",
-					"description": "Retired: replaced by Scomm Desktop.",
-					"trialDays": 30,
-					"isActive": false,
-					"offerings": {
-						"linux": 1
-					},
-					"pricings": {
-						"annual": {
-							"currency": "USD",
-							"basePrice": 10
-						}
-					}
-				},
-				"linux_version": {
-					"displayName": "Linux Version",
-					"description": "Retired: replaced by Scomm Desktop.",
-					"trialDays": 30,
-					"isActive": false,
-					"offerings": {
-						"linux": 1
-					},
-					"pricings": {
-						"annual": {
-							"currency": "USD",
-							"basePrice": 5
-						}
-					}
-				},
 				"local_ai": {
 					"displayName": "Local-AI",
 					"description": "Retired: renamed AI-Assistant.",
@@ -243,21 +188,6 @@
 						}
 					}
 				},
-				"outlook_pgp_ecc": {
-					"displayName": "Outlook OpenPGP ECC",
-					"description": "Retired: the Outlook add-in is not sold.",
-					"trialDays": 30,
-					"isActive": false,
-					"offerings": {
-						"pgp": 1
-					},
-					"pricings": {
-						"annual": {
-							"currency": "USD",
-							"basePrice": 5
-						}
-					}
-				},
 				"outlook_pgp_pqc": {
 					"displayName": "Outlook OpenPGP ECC+PQC",
 					"description": "Retired: renamed Post-Quantum E2EE.",
@@ -270,25 +200,6 @@
 						"annual": {
 							"currency": "USD",
 							"basePrice": 15
-						}
-					}
-				},
-				"all_addons_bundle": {
-					"displayName": "All Add-ons Bundle",
-					"description": "Retired: replaced by the Basic Bundle.",
-					"trialDays": 30,
-					"isActive": false,
-					"offerings": {
-						"pgp": 1,
-						"pqc": 1,
-						"linux": 1,
-						"ai_assistant": 1,
-						"accent_color": 1
-					},
-					"pricings": {
-						"annual": {
-							"currency": "USD",
-							"basePrice": 25
 						}
 					}
 				}

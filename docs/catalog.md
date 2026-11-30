@@ -6,7 +6,7 @@ Do not put database ids in this file. We assign those when we apply.
 
 Keep `"$schema": "./schemas/catalog.schema.json"` at the top.
 
-**Scomm live data is root `catalog.json`.** Product code `scomm` (shown as "Scomm.AI"). Surface `scomm` (`office` only for the retired Outlook offering). Host `scommDesktop` (Windows, macOS, Linux; licenses desktop devices only). `examples/` is not the shop. IDR is a **different tenant** with its own seed repo — never merge IDR SKUs into this root file.
+**Scomm live data is root `catalog.json`.** Product code `scomm` (shown as "Scomm.AI"). Surface `scomm`. Host `scommDesktop` (Windows, macOS, Linux; licenses desktop devices only). `examples/` is not the shop. IDR is a **different tenant** with its own seed repo — never merge IDR SKUs into this root file.
 
 ## Example shape
 
@@ -92,9 +92,9 @@ Codes use letters, digits, `_`, `.` and `-` (no spaces). Optional `billingEngine
 | `resources` | Optional: resource key → amount **one unit** of this offering grants (above 0). Only resources of the same product. |
 | `settings.surfaces` | Which of your surfaces this offering belongs to (required). |
 | `settings.platforms` | Optional OS scope. |
-| `settings.maxDevices` | Devices a member may register with this offering. Put it on base offerings only (Scomm: `desktop`, `linux`); add-ons need none. |
+| `settings.maxDevices` | Devices a member may register with this offering. Put it on base offerings only (Scomm: `desktop`); add-ons need none. |
 | `settings.requiresOfferings` | Offerings the same person must also hold, seat for seat (Scomm add-ons require `desktop`). |
-| `settings.satisfiesOfferings` | Offerings this one also counts as (Scomm's retired `linux` counts as `desktop`). |
+| `settings.satisfiesOfferings` | Offerings this one also counts as (e.g. a retired base offering that counts as its replacement). |
 | `settings.usageGrants` | Optional prepaid usage, e.g. `{ "my.meter": { "quantity": 1000 } }`. |
 | other `settings` keys | Your own values (text or flags). Apps read them from the catalog export; they never go in the license. |
 
