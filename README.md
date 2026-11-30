@@ -18,7 +18,7 @@ you fill (we help) → you PR → trigger → we apply on the Scomm VM
 
 ## Do not
 
-- Rename live codes (`"pgp"`, `"linux"`, `"scomm"`, `"basic_bundle"`). Add a new code; hide the old one.
+- Rename live codes (`"scomm"`, `"desktop"`, `"basic_bundle"`). Add a new code; hide the old one.
 - Delete a key people still pay for. Set `"isActive": false`.
 - Hand-edit `hosts.json`, `schemas/`, or treat `examples/` as the live shop.
 - Put passwords or IdP secrets in git.
