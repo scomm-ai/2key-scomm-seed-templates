@@ -186,7 +186,8 @@
 				},
 				"campaign_manager": {
 					"displayName": "Campaign-Manager",
-					"description": "Bulk-send email campaigns from Scomm Desktop (Windows, macOS, Linux), with pacing, reply tracking and unsubscribes. No trial. Requires Scomm Desktop.",
+					"description": "Bulk-send email campaigns from Scomm Desktop (Windows, macOS, Linux), with pacing, reply tracking and unsubscribes. 30-day free trial; trial emails carry a small \"Sent by Scomm.AI\" line. Requires Scomm Desktop.",
+					"trialDays": 30,
 					"offerings": {
 						"campaign_manager": 1
 					},
